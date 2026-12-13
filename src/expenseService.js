@@ -25,15 +25,14 @@ export function addExpense(title, amount, category) {
   return newItem;
 }
 
-// Слабость 3 (Pattern target): громоздкие if/else для расчета скидки/кэшбэка по категориям
-export function calculateCashback(expense) {
-  if (expense.category === 'food') {
-    return expense.amount * 0.05;
-  } else if (expense.category === 'transport') {
-    return expense.amount * 0.03;
-  } else if (expense.category === 'tech') {
-    return expense.amount * 0.01;
-  } else {
-    return 0;
+const CASHBACK_STRATEGIES = {
+    food: (amount) => amount * 0.05,
+    transport: (amount) => amount * 0.03,
+    tech: (amount) => amount * 0.01,
+    default: () => 0
+  };
+  
+  export function calculateCashback(expense) {
+    const strategy = CASHBACK_STRATEGIES[expense.category] || CASHBACK_STRATEGIES.default;
+    return strategy(expense.amount);
   }
-}
